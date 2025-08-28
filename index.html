@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<link rel="stylesheet" href="style.css">
+<body>
+     <div class="notification" id="notification"></div>
+
+  <div class="container">
+    <header>
+      <div class="logo"><i class="fas fa-graduation-cap"></i></div>
+      <h1>FGRF Center - Student Attendance System</h1>
+      <div class="date-display"><i class="fas fa-calendar-alt"></i> <span id="current-date">...</span></div>
+    </header>
+
+    <div class="nav-tabs">
+      <div class="tab active" data-tab="dashboard">Dashboard</div>
+      <div class="tab" data-tab="attendance">Student Registration</div>
+      <div class="tab" data-tab="search">Check Attendance</div>
+      <div class="tab" data-tab="reports">Reports</div>
+    </div>
+
+    <div class="content">
+      <!-- Dashboard -->
+      <div class="tab-content active" id="dashboard">
+        <h2>Dashboard</h2>
+        <p>Overview of today's attendance:</p>
+        <div class="stats-cards">
+          <div class="stat-card">
+            <i class="fas fa-users"></i>
+            <h3 id="overall-attendance">-</h3>
+            <p>Overall Attendance</p>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-check-circle"></i>
+            <h3 id="present-count">0</h3>
+            <p>Present Today</p>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-times-circle"></i>
+            <h3 id="absent-count">0</h3>
+            <p>Absent Today</p>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-clock"></i>
+            <h3 id="late-count">0</h3>
+            <p>Late Today</p>
+          </div>
+        </div>
+
+        <div class="recent-activity">
+          <h3>Recent Attendance Activity</h3>
+          <ul class="activity-list" id="recent-activity-list"></ul>
+        </div>
+      </div>
+
+
+      <!-- Registration -->
+<div class="tab-content" id="attendance">
+  <h2>Student Registration Form</h2>
+  <p>Fill out the form to register a new student:</p>
+
+  <div class="form-container">
+    <div class="form-section">
+      <div class="form-group">
+        <label for="full-name">Full Name *</label>
+        <input type="text" id="full-name" placeholder="Enter student's full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="roll-number">Roll Number *</label>
+        <input type="text" id="roll-number" placeholder="Enter roll number" required>
+      </div>
+
+      <!-- 🔹 Nested Dropdown Start -->
+      <div class="form-group">
+        <label for="category-select">Category *</label>
+        <select id="category-select" onchange="updateClassOptions()" required>
+          <option value="">-- Select Category --</option>
+          <option value="IT">IT</option>
+          <option value="Language">Language</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="class-select">Class *</label>
+        <select id="class-select" required>
+          <option value="">-- Select Class --</option>
+        </select>
+      </div>
+      <!-- 🔹 Nested Dropdown End -->
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="Enter phone number">
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter email address">
+      </div>
+
+      <div class="form-group">
+        <label>Upload Student Photo</label>
+        <div class="image-upload" id="image-upload">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <p>Click to upload student photo</p>
+          <img id="uploaded-image" src="" alt="Uploaded Image">
+          <input type="file" id="file-input" accept="image/*" style="display:none;">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address</label>
+        <textarea id="address" rows="3" placeholder="Enter student's address"></textarea>
+      </div>
+
+      <button class="btn btn-success" id="submit-btn">
+        <i class="fas fa-plus-circle"></i> Register Student
+      </button>
+    </div>
+  </div>
+</div>
+
+
+      <!-- Search & Mark Attendance -->
+      <div class="tab-content" id="search">
+        <h2>Check Student Attendance</h2>
+        <p>Enter roll number to check and mark attendance:</p>
+
+        <div class="search-box">
+          <input type="text" id="search-roll" placeholder="Enter roll number">
+          <button class="btn btn-primary" id="search-btn"><i class="fas fa-search"></i> Search</button>
+        </div>
+
+        <div class="attendance-result" id="attendance-result">
+          <div class="student-info">
+            <img id="result-image" src="https://via.placeholder.com/80" alt="Student Image">
+            <div>
+              <h3 id="result-name">Student Name</h3>
+              <p>Roll Number: <span id="result-roll">N/A</span></p>
+              <p>Class: <span id="result-class">N/A</span></p>
+            </div>
+          </div>
+
+          <div class="form-group"><label for="attendance-date">Select Date *</label><input type="date" id="attendance-date" required></div>
+
+          <h4>Mark Attendance Status:</h4>
+          <div class="attendance-status">
+            <button class="status-btn present" data-status="present">Present</button>
+            <button class="status-btn absent" data-status="absent">Absent</button>
+            <button class="status-btn late" data-status="late">Late</button>
+            <button class="status-btn leave" data-status="leave">Leave</button>
+          </div>
+
+          <button class="btn btn-success" id="save-attendance" style="margin-top:20px; width:100%;"><i class="fas fa-save"></i> Save Attendance</button>
+        </div>
+      </div>
+
+      <!-- Reports -->
+      <div class="tab-content" id="reports">
+        <h2>Attendance Reports</h2>
+        <p>Generate and view attendance reports:</p>
+
+        <div class="form-container">
+          <div class="form-section">
+            <div class="form-group"><label for="report-class">Select Class</label>
+              <select id="report-class"><option value="">-- All Classes --</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Graphic Design">Graphic Design</option>
+                <option value="Digital Marketing">Digital Marketing</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="report-from">From Date</label><input type="date" id="report-from"></div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-group"><label for="report-to">To Date</label><input type="date" id="report-to"></div>
+            <div class="form-group"><label for="report-format">Report Format</label>
+              <select id="report-format"><option value="pdf">PDF</option><option value="excel">Excel</option><option value="csv">CSV</option></select>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:15px;">
+          <button class="btn btn-primary" id="generate-report"><i class="fas fa-file-alt"></i> Generate Report</button>
+        </div>
+
+        <div class="recent-activity" style="margin-top:20px;">
+          <h3>Recent Reports</h3>
+          <ul class="activity-list" id="reports-list"></ul>
+
+          <div id="report-output" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>© <span id="current-year"></span> FGRF Center - Student Attendance System | Powered by Supabase</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+   
+  <script>
+    // Nested dropdown data
+const subOptions = {
+  IT: ["Web Development", "Graphic Designing", "Digital Marketing"],
+  Language: ["English", "Arabic", "Urdu", "Chinese"]
+};
+
+function updateClassOptions() {
+  const category = document.getElementById("category-select").value;
+  const classSelect = document.getElementById("class-select");
+
+  // Reset
+  classSelect.innerHTML = '<option value="">-- Select Class --</option>';
+
+  if (category && subOptions[category]) {
+    subOptions[category].forEach(cls => {
+      const option = document.createElement("option");
+      option.value = cls;
+      option.textContent = cls;
+      classSelect.appendChild(option);
+    });
+  }
+}
+
+  </script>
+</body>
+</html>
